@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both coordinates use weak comparisons, so horizontal and vertical ties still give the correct closed degenerate intervals. A repeated index has no edge.",
+      "clause": "source-claim",
+      "conclusion": "Order the pair horizontally and choose the vertical sign in which it is comparable. A third point in its order interval is exactly a point in its bounding rectangle. In either sign the converse also holds.",
+      "definitions": "The two orders both use the weak horizontal comparison. One uses weak vertical increase and the other uses weak vertical decrease.",
+      "dependencies": "The Lean target uses real coordinate comparisons, finite vectors indexed by natural-sized finite types and ordinary logical connectives from Mathlib.",
+      "hypotheses": "The point labelling is injective. This identifies a label distinct from the two endpoints with a genuinely third planar point.",
+      "nonvacuity": "For an injective enumeration consisting of two points with the same vertical coordinate, the sole distinct pair is a rectangle edge and a cover.",
+      "quantifiers": "Any finite number of labelled real planar points, with the equivalence tested at every pair of vertex labels.",
+      "scope_and_credit": "This is the graph identity asserted on page two by Istvan Tomon, with both directions represented pointwise instead of by a graph object.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e96b8b3c570b94a30afa727b9853373ea731816aca31cff05afba81da389424",
+  "repository": "lean4human/L4H-20261212-175929-BD7B-TomonHasseUnion",
+  "reviewer_operation": "site-review-TqYULP95JH0mLMs1H0WKfZOFmN7SMhZp8pUDGhPOfXs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Any finite number of labelled real planar points, with the equivalence tested at every pair of vertex labels. The two orders both use the weak horizontal comparison. One uses weak vertical increase and the other uses weak vertical decrease. The point labelling is injective. This identifies a label distinct from the two endpoints with a genuinely third planar point. Order the pair horizontally and choose the vertical sign in which it is comparable. A third point in its order interval is exactly a point in its bounding rectangle. In either sign the converse also holds. Both coordinates use weak comparisons, so horizontal and vertical ties still give the correct closed degenerate intervals. A repeated index has no edge. For an injective enumeration consisting of two points with the same vertical coordinate, the sole distinct pair is a rectangle edge and a cover. The Lean target uses real coordinate comparisons, finite vectors indexed by natural-sized finite types and ordinary logical connectives from Mathlib. This is the graph identity asserted on page two by Istvan Tomon, with both directions represented pointwise instead of by a graph object.",
+  "source_digest": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70",
+  "target_id": "proposition"
+}
