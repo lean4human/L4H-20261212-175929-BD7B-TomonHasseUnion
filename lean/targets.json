@@ -24,6 +24,30 @@
           "value": "该恒等式把排列的覆盖图与平面矩形可见图联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Endpoints with tied horizontal or vertical coordinates still satisfy the interval identity. Two vertices are required to be distinct.",
+        "correspondence": {
+          "conclusion": "The rectangle visibility graph of a finite planar set is the union of the two undirected Hasse diagrams given by coordinatewise order and by reversing the vertical coordinate in that order.",
+          "correspondence": "BoxAdj excludes any third point in the spanned rectangle. IsCover uses one of the two mixed-coordinate orders. Orient the endpoints by their first coordinate and choose the sign of the second comparison. Points between the endpoints in that order are exactly the points in their spanned box.",
+          "definitions": "A directed cover consists of distinct comparable points with no different point between them in the partial order. The undirected Hasse diagram forgets the direction of a cover.",
+          "hypotheses": "The finite labelled point set is injectively represented in the plane. Rectangle adjacency is tested on distinct vertices.",
+          "reviewer": "site-review-TqYULP95JH0mLMs1H0WKfZOFmN7SMhZp8pUDGhPOfXs",
+          "scope": "This is the exact finite graph identity used to pass from Theorem Two to Theorem One. The two graph orientations use the same finite point set.",
+          "source_statement": "The quotation is from Section 1, union of the two Hasse diagrams, page 2 of the fixed edition."
+        },
+        "dependencies": "The frozen file uses Mathlib, real arithmetic, finite functions and natural-number counts.",
+        "domains": "A directed cover consists of distinct comparable points with no different point between them in the partial order. The undirected Hasse diagram forgets the direction of a cover.",
+        "evidence": {
+          "audit_sha256": "4fe91bbf0639c890cbc53b02b52ccfa5fe885b1606e48aeabab8a3b9cf8c03ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e96b8b3c570b94a30afa727b9853373ea731816aca31cff05afba81da389424"
+        },
+        "nonvacuity": "Two distinct planar points with no further vertex give an edge in both the visibility graph and at least one of the two cover diagrams.",
+        "preparer": "site-publication-26d8ffaa550396c18cfc80a44778b1ec00956936",
+        "reviewer": "site-review-TqYULP95JH0mLMs1H0WKfZOFmN7SMhZp8pUDGhPOfXs",
+        "source_sha256": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70",
+        "target_digest": "9996a0bbee6d115dad09626a7d6df3bddfdd42f698e1e7ee0f50a077a6afa6af"
+      },
       "source": {
         "authors": [
           "István Tomon"
@@ -34,7 +58,7 @@
         "revision": "26d8ffaa550396c18cfc80a44778b1ec00956936",
         "sha256": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9996a0bbee6d115dad09626a7d6df3bddfdd42f698e1e7ee0f50a077a6afa6af"
     }
   }
