@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The box-Delaunay graph $D_{\\bx}(P)$ is the union of the Hasse diagrams of $(P,\\prec_{1})$ and $(P,\\prec_{2})$.",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (p : Fin n → TomonPoint), Function.Injective p →\n    ∀ i j, TomonBoxAdj p i j ↔ TomonHasseAdj false p i j ∨ TomonHasseAdj true p i j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-26d8ffaa550396c18cfc80a44778b1ec00956936",
+  "reading": {
+    "en": {
+      "contribution": "This is the exact finite graph identity used to pass from Theorem Two to Theorem One. The two graph orientations use the same finite point set.",
+      "credit": "István Tomon, Box-Delaunay graphs of large chromatic number, arXiv fixed edition, Section 1, union of the two Hasse diagrams, page 2.",
+      "motivation": "The identity supplies the bridge from permutation cover graphs to planar visibility graphs.",
+      "statement": "The rectangle visibility graph of a finite planar set is the union of the two undirected Hasse diagrams given by coordinatewise order and by reversing the vertical coordinate in that order.",
+      "title": "Rectangle visibility as the union of two cover graphs"
+    },
+    "zh": {
+      "contribution": "按原文命题给出可独立核验的 Lean 目标。",
+      "credit": "István Tomon，《Box-Delaunay graphs of large chromatic number》，arXiv 二零二六年九月第一版。第一节，两个哈斯图的并，第二页。",
+      "motivation": "该恒等式把排列的覆盖图与平面矩形可见图联系起来。",
+      "statement": "有限平面点集的矩形可见图是两个无向哈斯图的并。两个偏序分别采用逐坐标比较，以及反向比较纵坐标。",
+      "title": "矩形可见图等于两个覆盖图的并"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175929-BD7B-TomonHasseUnion",
+  "review_scope": {
+    "boundary_cases": "Endpoints with tied horizontal or vertical coordinates still satisfy the interval identity. Two vertices are required to be distinct.",
+    "correspondence": {
+      "conclusion": "The rectangle visibility graph of a finite planar set is the union of the two undirected Hasse diagrams given by coordinatewise order and by reversing the vertical coordinate in that order.",
+      "correspondence": "BoxAdj excludes any third point in the spanned rectangle. IsCover uses one of the two mixed-coordinate orders. Orient the endpoints by their first coordinate and choose the sign of the second comparison. Points between the endpoints in that order are exactly the points in their spanned box.",
+      "definitions": "A directed cover consists of distinct comparable points with no different point between them in the partial order. The undirected Hasse diagram forgets the direction of a cover.",
+      "hypotheses": "The finite labelled point set is injectively represented in the plane. Rectangle adjacency is tested on distinct vertices.",
+      "reviewer": "site-review-TqYULP95JH0mLMs1H0WKfZOFmN7SMhZp8pUDGhPOfXs",
+      "scope": "This is the exact finite graph identity used to pass from Theorem Two to Theorem One. The two graph orientations use the same finite point set.",
+      "source_statement": "The quotation is from Section 1, union of the two Hasse diagrams, page 2 of the fixed edition."
+    },
+    "dependencies": "The frozen file uses Mathlib, real arithmetic, finite functions and natural-number counts.",
+    "domains": "A directed cover consists of distinct comparable points with no different point between them in the partial order. The undirected Hasse diagram forgets the direction of a cover.",
+    "nonvacuity": "Two distinct planar points with no further vertex give an edge in both the visibility graph and at least one of the two cover diagrams.",
+    "preparer": "site-publication-26d8ffaa550396c18cfc80a44778b1ec00956936",
+    "reviewer": "site-review-TqYULP95JH0mLMs1H0WKfZOFmN7SMhZp8pUDGhPOfXs",
+    "source_sha256": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70",
+    "target_digest": "9996a0bbee6d115dad09626a7d6df3bddfdd42f698e1e7ee0f50a077a6afa6af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "István Tomon"
+    ],
+    "locator": "Section 1, union of the two Hasse diagrams, page 2",
+    "path": "README.md",
+    "prior_credit": "István Tomon states the finite graph identity as a standard fact in the cited edition. Codex independently formalized the identity in Lean.",
+    "revision": "26d8ffaa550396c18cfc80a44778b1ec00956936",
+    "sha256": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70"
+  },
+  "source_digest": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70",
+  "sources": {
+    "README.md": {
+      "sha256": "7b3494ef3b94580f6e4d84c147ec4daa0acfe8ddb8d25e09e5dc6e781b71bd70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev TomonPoint := ℝ × ℝ\n\ndef TomonInBox (a b x : TomonPoint) : Prop :=\n  min a.1 b.1 ≤ x.1 ∧ x.1 ≤ max a.1 b.1 ∧\n  min a.2 b.2 ≤ x.2 ∧ x.2 ≤ max a.2 b.2\n\ndef TomonBoxAdj {n : ℕ} (p : Fin n → TomonPoint) (i j : Fin n) : Prop :=\n  i ≠ j ∧ ∀ a, a ≠ i → a ≠ j → ¬ TomonInBox (p i) (p j) (p a)\n\ndef TomonComparable (flipped : Bool) (a b : TomonPoint) : Prop :=\n  a.1 ≤ b.1 ∧ if flipped then b.2 ≤ a.2 else a.2 ≤ b.2\n\ndef TomonIsCover {n : ℕ} (flipped : Bool) (p : Fin n → TomonPoint) (i j : Fin n) : Prop :=\n  i ≠ j ∧ TomonComparable flipped (p i) (p j) ∧\n    ∀ a, a ≠ i → a ≠ j → ¬ (TomonComparable flipped (p i) (p a) ∧ TomonComparable flipped (p a) (p j))\n\ndef TomonHasseAdj {n : ℕ} (flipped : Bool) (p : Fin n → TomonPoint) (i j : Fin n) : Prop :=\n  TomonIsCover flipped p i j ∨ TomonIsCover flipped p j i\n\ndef TomonHasseUnion : Prop :=\n  ∀ (n : ℕ) (p : Fin n → TomonPoint), Function.Injective p →\n    ∀ i j, TomonBoxAdj p i j ↔ TomonHasseAdj false p i j ∨ TomonHasseAdj true p i j\n\ndef wishpool_target_prop : Prop := TomonHasseUnion\n",
+    "state": "preparing",
+    "target_digest": "9996a0bbee6d115dad09626a7d6df3bddfdd42f698e1e7ee0f50a077a6afa6af"
+  },
+  "target_id": "proposition"
+}
